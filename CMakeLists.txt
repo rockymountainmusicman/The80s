@@ -31,6 +31,7 @@ target_sources(The80s PRIVATE
     Source/PluginProcessor.h
     Source/PluginEditor.cpp
     Source/PluginEditor.h
+    Source/UserPresets.h
     Source/Look.h
     Source/dsp/E80Programs.h
     Source/dsp/E80Dsp.h

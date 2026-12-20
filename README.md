@@ -47,6 +47,12 @@ with or endorsed by the maker of that unit.
 Notes trigger the gates, pans and delay vibrato (with MIDI TRG on), play the freeze, and with BASE KEY set, set the pitch change
 interval (note minus base key) and the freeze's playback pitch. C3 is MIDI note 60.
 
+## Presets
+The preset bar above the sliders (next to Vintage converters) lists **Your presets**: snapshots of every setting, on top of the memories. **<** and **>** step through them. **Save** asks for
+a name and stores all the current settings in `Documents / uFx Presets / The80s` (a small `.ufxpreset` file, safe to copy to another
+computer); **Delete** moves one of your presets to the trash, and **Open the presets folder** shows them. The same presets appear in
+the The80s built into The Workshop.
+
 ## Build
 Push to GitHub; the Actions workflow builds the VST3 and standalone app (Windows, macOS, Linux) with JUCE 8, runs the DSP test
 (every program at 31.25 and 48 kHz, reverb decay time, delay times, pitch change, freeze, parametric EQ, the converters, the noise
