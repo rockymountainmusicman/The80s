@@ -49,14 +49,14 @@ interval (note minus base key) and the freeze's playback pitch. C3 is MIDI note 
 
 ## Presets
 The preset bar above the sliders (next to Vintage converters) lists **Your presets**: snapshots of every setting, on top of the memories. **<** and **>** step through them. **Save** asks for
-a name and stores all the current settings in `Documents / uFx Presets / The80s` (a small `.ufxpreset` file, safe to copy to another
+a name and stores all the current settings in `Documents / Umberfield Presets / The80s` (a small `.ufxpreset` file, safe to copy to another
 computer); **Delete** moves one of your presets to the trash, and **Open the presets folder** shows them. The same presets appear in
 the The80s built into The Workshop.
 
 ## Build
 Push to GitHub; the Actions workflow builds the VST3 and standalone app (Windows, macOS, Linux) with JUCE 8, runs the DSP test
 (every program at 31.25 and 48 kHz, reverb decay time, delay times, pitch change, freeze, parametric EQ, the converters, the noise
-gate) and builds a Windows installer. Manufacturer: uFx (`uFx1`), plugin code `T80s`.
+gate) and builds a Windows installer. Manufacturer: Umberfield Audio (`uFx1`), plugin code `T80s`.
 
     cmake -B build -DCMAKE_BUILD_TYPE=Release
     cmake --build build --config Release
@@ -66,12 +66,12 @@ gate) and builds a Windows installer. Manufacturer: uFx (`uFx1`), plugin code `T
 
 Every push builds all three on GitHub. Open the run under **Actions** and download from its artifacts:
 
-- **The80s-Windows** (from *Build*): run `The80s-Setup.exe`. The VST3 goes to `C:\Program Files\Common Files\VST3\uFx Audio`, the app to
-  `C:\Program Files\uFx Audio`, with a Desktop shortcut if you want one.
-  A copy from before the uFx Audio folder is removed. The bare VST3 is in the download too.
+- **The80s-Windows** (from *Build*): run `The80s-Setup.exe`. The VST3 goes to `C:\Program Files\Common Files\VST3\Umberfield Audio`, the app to
+  `C:\Program Files\Umberfield Audio`, with a Desktop shortcut if you want one.
+  A copy from before the Umberfield Audio folder is removed. The bare VST3 is in the download too.
 - **The80s-Mac** (from *Build Mac*): open `The80s-Mac.pkg`, for Intel and Apple Silicon, macOS 11 or later. It installs the VST3, the Audio
-  Unit (Logic, GarageBand), and the app in *Applications / uFx Audio* with a Desktop shortcut if you want one. It is not signed with an Apple developer account, so the first time macOS
+  Unit (Logic, GarageBand), and the app in *Applications / Umberfield Audio* with a Desktop shortcut if you want one. It is not signed with an Apple developer account, so the first time macOS
   blocks it: open *System Settings > Privacy & Security* and click *Open Anyway*.
-- **The80s-Linux** (from *Build*): unpack `The80s-Linux.tar.gz` and run `./install.sh`. The VST3 goes to `~/.vst3/uFx Audio`, the app to
+- **The80s-Linux** (from *Build*): unpack `The80s-Linux.tar.gz` and run `./install.sh`. The VST3 goes to `~/.vst3/Umberfield Audio`, the app to
   the applications menu, with a Desktop shortcut if you want one.
   `./install.sh --uninstall` removes it. Built on Ubuntu 24.04 (needs glibc 2.39 or later).
