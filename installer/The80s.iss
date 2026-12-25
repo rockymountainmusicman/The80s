@@ -3,7 +3,7 @@
 ;   app           C:\Program Files\Umberfield Audio\The80s, with a Desktop shortcut you can untick
 ; Versions from before the Umberfield Audio folder are removed first, so no plugin is there twice. Presets and settings are kept.
 #ifndef MyVersion
-  #define MyVersion "0.1.0"
+  #define MyVersion "0.1.1"
 #endif
 #define MyApp "The80s"
 #define MyVst3 "The80s.vst3"
