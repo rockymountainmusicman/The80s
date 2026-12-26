@@ -1,5 +1,6 @@
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include "bookends/BookendsStrip.h"
 
 const char* const The80sProcessor::paramIds[e80::kMaxParams] = { "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9" };
 
@@ -34,7 +35,7 @@ The80sProcessor::The80sProcessor()
     : AudioProcessor (BusesProperties()
                           .withInput  ("Input",  juce::AudioChannelSet::stereo(), true)
                           .withOutput ("Output", juce::AudioChannelSet::stereo(), true)),
-      apvts (*this, nullptr, "STATE", createLayout())
+      apvts (*this, nullptr, "STATE", umberfield::Bookends::with (createLayout()))
 {
     loadMemories();
     // start on memory 1 with its preset values
@@ -53,6 +54,7 @@ bool The80sProcessor::isBusesLayoutSupported (const BusesLayout& l) const
 
 void The80sProcessor::prepareToPlay (double sampleRate, int samplesPerBlock)
 {
+    bookends.prepare (sampleRate);
     maxBlock = juce::jmax (64, samplesPerBlock);
     io.prepare (sampleRate, vintageEngine);         // prepares the vintage engine at 31.25 kHz
     cleanEngine.prepare (sampleRate, false);
@@ -86,6 +88,7 @@ void The80sProcessor::setParamValue (int i, double value)
 
 void The80sProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::MidiBuffer& midi)
 {
+    const auto bookended = bookends.around (buffer);
     juce::ScopedNoDenormals noDenormals;
     const int numCh = buffer.getNumChannels(), numIn = getTotalNumInputChannels();
     if (numCh == 0) return;
@@ -245,7 +248,7 @@ bool The80sProcessor::store (int memory)
 }
 
 //==============================================================================
-juce::AudioProcessorEditor* The80sProcessor::createEditor() { return new The80sEditor (*this); }
+juce::AudioProcessorEditor* The80sProcessor::createEditor() { return umberfield::withBookends (new The80sEditor (*this), apvts); }
 
 void The80sProcessor::getStateInformation (juce::MemoryBlock& dest)
 {
@@ -256,6 +259,7 @@ void The80sProcessor::getStateInformation (juce::MemoryBlock& dest)
 
 void The80sProcessor::setStateInformation (const void* data, int size)
 {
+    bookends.off();   // songs from before Bookends open without it
     if (auto xml = getXmlFromBinary (data, size))
         if (xml->hasTagName (apvts.state.getType()))
         {

@@ -2,6 +2,7 @@
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "dsp/E80Vintage.h"
+#include "bookends/Bookends.h"
 
 // The80s: a 1986-style digital multi-effect with 30 programs (reverbs, early reflections, delays, modulation, gates, compressor,
 // pitch change, freeze, pans, delay vibrato, parametric EQ), memories 1-30 (presets) and 31-90 (yours), and the original's
@@ -35,6 +36,7 @@ public:
     void setStateInformation (const void*, int) override;
 
     juce::AudioProcessorValueTreeState apvts;
+    umberfield::Bookends bookends { *this, apvts };   // the pedal's booster and Fetzer Valve, around the whole plugin
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
     static const char* const paramIds[e80::kMaxParams];
 
